@@ -1,21 +1,38 @@
-const menuButton = document.querySelector('.menu-toggle');
-const nav = document.querySelector('.nav');
-menuButton.addEventListener('click', () => {
-  const isOpen = nav.classList.toggle('open');
-  menuButton.setAttribute('aria-expanded', String(isOpen));
-  menuButton.textContent = isOpen ? '✕' : '☰';
+
+// Mobile navigation
+const menuToggle = document.querySelector(".menu-toggle");
+const nav = document.querySelector(".nav");
+
+menuToggle.addEventListener("click", () => {
+    const isOpen = nav.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", isOpen);
 });
-nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-  nav.classList.remove('open');
-  menuButton.setAttribute('aria-expanded', 'false');
-  menuButton.textContent = '☰';
-}));
-document.getElementById('year').textContent = new Date().getFullYear();
-const words = ['Python learner.', 'SQL enthusiast.', 'Data explorer.', 'Problem solver.'];
-let index = 0;
-const word = document.getElementById('rotating-word');
+
+// Close mobile menu after clicking a link
+document.querySelectorAll(".nav a").forEach(link => {
+    link.addEventListener("click", () => {
+        nav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+    });
+});
+
+// Automatic year
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+// Rotating hero text
+const words = [
+    "Python Developer.",
+    "Data Analyst.",
+    "Problem Solver.",
+    "Technology Enthusiast."
+];
+
+const rotatingWord = document.getElementById("rotating-word");
+
+let wordIndex = 0;
+
 setInterval(() => {
-  index = (index + 1) % words.length;
-  word.style.opacity = '0';
-  setTimeout(() => { word.textContent = words[index]; word.style.opacity = '1'; }, 220);
+    wordIndex = (wordIndex + 1) % words.length;
+    rotatingWord.textContent = words[wordIndex];
 }, 2200);
